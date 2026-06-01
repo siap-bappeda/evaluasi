@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Evaluasi SIAP</title>
+    <!-- Menggunakan Font Inter untuk tampilan yang lebih modern dan profesional -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Warna biru diambil dari header untuk konsistensi
+                        'siap-blue': {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-siap-blue-50 min-h-screen flex items-center justify-center p-4 sm:p-8 font-sans text-slate-800">
+
+    <div class="max-w-3xl w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+        
+        <!-- Header Gambar -->
+        <div class="w-full bg-white p-6 sm:p-8 border-b border-slate-100">
+            <img src="ChatGPT Image 1 Jun 2026, 08.53.21.jpg" alt="Header SIAP Bappeda Bengkulu Tengah" class="w-full h-auto rounded-xl shadow-sm">
+        </div>
+
+        <div class="p-6 sm:p-10">
+            <!-- Header Teks -->
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-slate-900">Formulir Evaluasi</h2>
+                <p class="text-sm text-slate-500 mt-2 max-w-xl mx-auto">Mohon kesediaan Bapak/Ibu untuk memberikan penilaian dan masukan demi pengembangan Sistem Informasi Agenda Pimpinan.</p>
+            </div>
+
+            <!-- Iframe tersembunyi agar halaman tidak pindah ke Google Forms -->
+            <script>
+                let formSubmitted = false;
+                function handleIframeLoad() {
+                    if (formSubmitted) {
+                        document.getElementById('formContainer').style.display = 'none';
+                        document.getElementById('successMessage').style.display = 'block';
+                        window.scrollTo(0, 0); // Scroll ke atas setelah submit
+                    }
+                }
+            </script>
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="handleIframeLoad()"></iframe>
+
+            <div id="formContainer">
+                <!-- URL Action sudah disesuaikan dengan form Anda (diubah menjadi formResponse) -->
+                <form action="https://docs.google.com/forms/d/e/1FAIpQLSdgfih0AV3A-i0H5M3P7o0Txj_h7-jzi46d49HlmxdSRDvagw/formResponse" 
+                      method="POST" target="hidden_iframe" onsubmit="formSubmitted=true;" class="space-y-6">
+                    
+                    <!-- Data Diri Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Nama -->
+                        <div>
+                            <label for="nama" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                            <input type="text" id="nama" name="entry.872999400" required placeholder="Jawaban Anda" 
+                                   class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-siap-blue-500 focus:border-siap-blue-500 outline-none transition-all duration-200">
+                        </div>
+
+                        <!-- Asal Bidang -->
+                        <div>
+                            <label for="bidang" class="block text-sm font-medium text-slate-700 mb-1">Asal Bidang <span class="text-red-500">*</span></label>
+                            <select id="bidang" name="entry.475068138" required
+                                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-siap-blue-500 focus:border-siap-blue-500 outline-none transition-all duration-200 cursor-pointer">
+                                <option value="" disabled selected>Pilih Bidang...</option>
+                                <option value="SEKRETARIAT">SEKRETARIAT</option>
+                                <option value="PERENCANAAN">PERENCANAAN</option>
+                                <option value="PPM">PPM</option>
+                                <option value="EKOSDA">EKOSDA</option>
+                                <option value="IPW">IPW</option>
+                                <option value="LITBANG">LITBANG</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100 my-4">
+
+                    <!-- Bagian Penilaian -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-slate-800 mb-6 border-l-4 border-siap-blue-500 pl-3">Evaluasi Sistem</h3>
+                        
+                        <div class="space-y-6">
+                            
+                            <!-- Penilaian 1: Kemudahan Penggunaan -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-medium text-slate-800 mb-3 leading-relaxed">
+                                    <span class="font-bold">Kemudahan Penggunaan (Usability / UI/UX):</span> Berdasarkan pengalaman Anda, seberapa mudah antarmuka (tampilan) website agenda ini untuk dipahami dan digunakan? <span class="text-red-500">*</span>
+                                </label>
+                                <div class="flex items-center justify-between sm:justify-center sm:space-x-8">
+                                    <span class="text-xs text-slate-500 font-medium">Sulit</span>
+                                    <div class="flex space-x-2 sm:space-x-4">
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">1</span>
+                                            <input type="radio" name="entry.1747016377" value="1" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">2</span>
+                                            <input type="radio" name="entry.1747016377" value="2" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">3</span>
+                                            <input type="radio" name="entry.1747016377" value="3" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">4</span>
+                                            <input type="radio" name="entry.1747016377" value="4" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">5</span>
+                                            <input type="radio" name="entry.1747016377" value="5" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                    </div>
+                                    <span class="text-xs text-slate-500 font-medium">Sangat Mudah</span>
+                                </div>
+                            </div>
+
+                            <!-- Penilaian 2: Kecepatan dan Aksesibilitas -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-medium text-slate-800 mb-3 leading-relaxed">
+                                    <span class="font-bold">Kecepatan dan Aksesibilitas (Performa):</span> Bagaimana tingkat kecepatan akses (loading) website saat diakses melalui perangkat Anda (Komputer/Laptop/HP)? <span class="text-red-500">*</span>
+                                </label>
+                                <div class="flex items-center justify-between sm:justify-center sm:space-x-8">
+                                    <span class="text-xs text-slate-500 font-medium">Lambat</span>
+                                    <div class="flex space-x-2 sm:space-x-4">
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">1</span>
+                                            <input type="radio" name="entry.305553560" value="1" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">2</span>
+                                            <input type="radio" name="entry.305553560" value="2" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">3</span>
+                                            <input type="radio" name="entry.305553560" value="3" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">4</span>
+                                            <input type="radio" name="entry.305553560" value="4" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">5</span>
+                                            <input type="radio" name="entry.305553560" value="5" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                    </div>
+                                    <span class="text-xs text-slate-500 font-medium">Sangat Cepat</span>
+                                </div>
+                            </div>
+
+                            <!-- Penilaian 3: Kualitas Buku Panduan -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-medium text-slate-800 mb-3 leading-relaxed">
+                                    <span class="font-bold">Kualitas Buku Panduan dan Sosialisasi (SOP):</span> Seberapa jelas dan membantu Buku Panduan (SOP) serta sosialisasi yang telah diberikan dalam memandu penggunaan sistem ini? <span class="text-red-500">*</span>
+                                </label>
+                                <div class="flex items-center justify-between sm:justify-center sm:space-x-8">
+                                    <span class="text-xs text-slate-500 font-medium">Kurang Jelas</span>
+                                    <div class="flex space-x-2 sm:space-x-4">
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">1</span>
+                                            <input type="radio" name="entry.1534664730" value="1" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">2</span>
+                                            <input type="radio" name="entry.1534664730" value="2" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">3</span>
+                                            <input type="radio" name="entry.1534664730" value="3" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">4</span>
+                                            <input type="radio" name="entry.1534664730" value="4" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">5</span>
+                                            <input type="radio" name="entry.1534664730" value="5" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                    </div>
+                                    <span class="text-xs text-slate-500 font-medium">Sangat Jelas</span>
+                                </div>
+                            </div>
+
+                            <!-- Penilaian 4: Keandalan Integrasi Data -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-medium text-slate-800 mb-3 leading-relaxed">
+                                    <span class="font-bold">Keandalan Integrasi Data (Sinkronisasi):</span> Seberapa baik pembaruan (update) jadwal secara <i>real-time</i> yang terintegrasi antara penginputan di Google Sheets dengan tampilan di Website? <span class="text-red-500">*</span>
+                                </label>
+                                <div class="flex items-center justify-between sm:justify-center sm:space-x-8">
+                                    <span class="text-xs text-slate-500 font-medium">Lambat</span>
+                                    <div class="flex space-x-2 sm:space-x-4">
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">1</span>
+                                            <input type="radio" name="entry.213480332" value="1" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">2</span>
+                                            <input type="radio" name="entry.213480332" value="2" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">3</span>
+                                            <input type="radio" name="entry.213480332" value="3" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">4</span>
+                                            <input type="radio" name="entry.213480332" value="4" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">5</span>
+                                            <input type="radio" name="entry.213480332" value="5" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                    </div>
+                                    <span class="text-xs text-slate-500 font-medium">Sangat Cepat</span>
+                                </div>
+                            </div>
+
+                            <!-- Penilaian 5: Efektivitas Sistem -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <label class="block text-sm font-medium text-slate-800 mb-3 leading-relaxed">
+                                    <span class="font-bold">Efektivitas Sistem (Dampak Inovasi):</span> Seberapa setuju Anda bahwa penggunaan website agenda digital ini lebih efektif, efisien, dan praktis dibandingkan pencatatan agenda secara manual? <span class="text-red-500">*</span>
+                                </label>
+                                <div class="flex items-center justify-between sm:justify-center sm:space-x-8">
+                                    <span class="text-xs text-slate-500 font-medium">Kurang Setuju</span>
+                                    <div class="flex space-x-2 sm:space-x-4">
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">1</span>
+                                            <input type="radio" name="entry.994580424" value="1" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">2</span>
+                                            <input type="radio" name="entry.994580424" value="2" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">3</span>
+                                            <input type="radio" name="entry.994580424" value="3" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">4</span>
+                                            <input type="radio" name="entry.994580424" value="4" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                        <label class="flex flex-col items-center cursor-pointer group">
+                                            <span class="mb-1 text-xs text-slate-400 group-hover:text-siap-blue-500 transition-colors">5</span>
+                                            <input type="radio" name="entry.994580424" value="5" required class="w-5 h-5 text-siap-blue-600 border-slate-300 focus:ring-siap-blue-500 transition-all">
+                                        </label>
+                                    </div>
+                                    <span class="text-xs text-slate-500 font-medium">Sangat Setuju</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100 my-4">
+
+                    <!-- Kendala -->
+                    <div>
+                        <label for="kendala" class="block text-sm font-medium text-slate-800 mb-2 leading-relaxed">
+                            <span class="font-bold">Kendala atau kesulitan teknis apa yang Anda temui selama menggunakan Sistem Informasi Agenda Pimpinan ini?</span> <br>
+                            <span class="text-xs text-slate-500 font-normal italic">(Tuliskan "Tidak Ada" jika sistem berjalan lancar)</span> <span class="text-red-500">*</span>
+                        </label>
+                        <textarea id="kendala" name="entry.349499540" required rows="3" placeholder="Jawaban Anda" 
+                                  class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-siap-blue-500 focus:border-siap-blue-500 outline-none transition-all duration-200 resize-none"></textarea>
+                    </div>
+
+                    <!-- Saran -->
+                    <div>
+                        <label for="saran" class="block text-sm font-medium text-slate-800 mb-2 leading-relaxed font-bold">
+                            Apakah ada saran, kritik, atau usulan penambahan fitur (upgrade) untuk penyempurnaan sistem ini ke depannya? <span class="text-red-500">*</span>
+                        </label>
+                        <textarea id="saran" name="entry.347177415" required rows="3" placeholder="Jawaban Anda" 
+                                  class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-siap-blue-500 focus:border-siap-blue-500 outline-none transition-all duration-200 resize-none"></textarea>
+                    </div>
+
+                    <!-- Tombol Submit -->
+                    <div class="pt-4">
+                        <button type="submit" 
+                                class="w-full bg-siap-blue-600 hover:bg-siap-blue-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 focus:ring-4 focus:ring-siap-blue-200 flex justify-center items-center gap-2">
+                            <span>Submit Evaluasi</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- PESAN SUKSES (Awalnya disembunyikan) -->
+            <div id="successMessage" class="hidden text-center py-10 animate-fade-in">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-green-100 text-green-500 rounded-full mb-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2">Terima Kasih!</h3>
+                <p class="text-slate-600 mb-6">Evaluasi dan masukan Anda telah berhasil kami simpan.</p>
+                <button onclick="window.location.reload()" class="px-6 py-2 bg-siap-blue-50 hover:bg-siap-blue-100 text-siap-blue-700 font-medium rounded-lg transition-colors">
+                    Kirim tanggapan baru
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
